@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Student Management System</title>
+</head>
+
+<body>
+
+<h2>Student List</h2>
+
+<a href="/add">Add Student</a>
+
+<br><br>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Marks</th>
+        <th>Grade</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="student : ${students}">
+
+        <td th:text="${student.id}"></td>
+        <td th:text="${student.name}"></td>
+        <td th:text="${student.email}"></td>
+        <td th:text="${student.course}"></td>
+        <td th:text="${student.marks}"></td>
+
+        <td>
+            <span th:if="${student.marks >= 80}">
+                A Grade
+            </span>
+
+            <span th:if="${student.marks >= 60 && student.marks < 80}">
+                B Grade
+            </span>
+
+            <span th:if="${student.marks < 60}">
+                C Grade
+            </span>
+        </td>
+
+        <td>
+
+            <a th:href="@{/edit/{id}(id=${student.id})}">
+                Edit
+            </a>
+
+            <a th:href="@{/delete/{id}(id=${student.id})}">
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+</html>

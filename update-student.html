@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Update Student</title>
+</head>
+
+<body>
+
+<h2>Update Student</h2>
+
+<form action="/update" method="post">
+
+    <input type="hidden"
+           name="id"
+           th:value="${student.id}">
+
+    Name :
+    <input type="text"
+           name="name"
+           th:value="${student.name}">
+
+    <br><br>
+
+    Email :
+    <input type="email"
+           name="email"
+           th:value="${student.email}">
+
+    <br><br>
+
+    Course :
+    <input type="text"
+           name="course"
+           th:value="${student.course}">
+
+    <br><br>
+
+    Marks :
+    <input type="number"
+           name="marks"
+           th:value="${student.marks}">
+
+    <br><br>
+
+    <button type="submit">
+        Update Student
+    </button>
+
+</form>
+
+</body>
+</html>
